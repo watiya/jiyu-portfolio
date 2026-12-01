@@ -8,6 +8,7 @@ export { TOOL_SLUGS, type ToolSlug } from "./tools/slugs.ts";
 export type Route =
   | { name: "front" }
   | { name: "tools" }
+  | { name: "widgets" }
   | { name: "tool"; slug: ToolSlug }
   | { name: "home" }
   | { name: "apps" }
@@ -28,6 +29,8 @@ export function parseRoute(path: string): Route {
   if (clean === "/") return { name: "front" };
   // 재미요소: 목록과 도구 넷
   if (clean === "/tools") return { name: "tools" };
+  // 대시보드 위젯 모음. 첫 화면 띠에서 「전부 보기」로 온다
+  if (clean === "/widgets") return { name: "widgets" };
   const tool = clean.match(/^\/tools\/([a-z]+)$/);
   if (tool && isToolSlug(tool[1])) return { name: "tool", slug: tool[1] };
   // 잠시 내린 경로(hidden.ts). 스위치를 끄면 아래 분기가 그대로 산다

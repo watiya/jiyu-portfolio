@@ -8,6 +8,8 @@ import { Toasts } from "./components/Toast.tsx";
 import { Home } from "./pages/Home.tsx";
 import { Front } from "./pages/Front.tsx";
 import { Tools } from "./pages/Tools.tsx";
+// 위젯 모음은 점 차트 열두 개와 공통 틀이 있어 따로 싣는다
+const Widgets = lazy(() => import("./pages/Widgets.tsx").then((m) => ({ default: m.Widgets })));
 // 도구 넷은 따로 싣는다. 사주 만세력(lunar-typescript)이 커서 첫 화면 묶음에 넣지 않는다
 const Saju = lazy(() => import("./pages/tools/Saju.tsx").then((m) => ({ default: m.Saju })));
 const Mbti = lazy(() => import("./pages/tools/Mbti.tsx").then((m) => ({ default: m.Mbti })));
@@ -57,7 +59,7 @@ function Shell() {
 
   // 문서 제목과 설명은 경로와 언어를 따른다
   useEffect(() => {
-    const titles: Record<string, string> = { front: t.front.title, tools: t.titles.tools, home: t.titles.home, cases: t.titles.cases, work: t.titles.work, apps: t.titles.apps, system: t.titles.system, about: t.titles.about, resume: t.titles.resume };
+    const titles: Record<string, string> = { front: t.front.title, tools: t.titles.tools, widgets: t.titles.widgets, home: t.titles.home, cases: t.titles.cases, work: t.titles.work, apps: t.titles.apps, system: t.titles.system, about: t.titles.about, resume: t.titles.resume };
     const appName = route.name === "app" ? APP_DETAILS.find((d) => d.slug === route.slug)?.name : undefined;
     const kase = route.name === "case" ? getCase(lang, route.slug) : undefined;
     const work = route.name === "workDetail" || route.name === "canvas" ? WORKS.find((w) => w.slug === route.slug) : undefined;
@@ -72,7 +74,7 @@ function Shell() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", kase?.summary ?? appDek ?? work?.tagline[lang] ?? t.metaDescription);
   }, [route, t, lang]);
 
-  const current = route.name === "tools" || route.name === "tool" ? "/tools" : route.name === "apps" || route.name === "app" ? "/apps" : route.name === "cases" || route.name === "case" ? "/cases" : route.name === "work" || route.name === "workDetail" || route.name === "canvas" ? "/work" : route.name === "resume" ? "/resume" : route.name === "system" ? "/system" : route.name === "about" ? "/about" : route.name === "home" ? "/projects" : "";
+  const current = route.name === "widgets" ? "/widgets" : route.name === "tools" || route.name === "tool" ? "/tools" : route.name === "apps" || route.name === "app" ? "/apps" : route.name === "cases" || route.name === "case" ? "/cases" : route.name === "work" || route.name === "workDetail" || route.name === "canvas" ? "/work" : route.name === "resume" ? "/resume" : route.name === "system" ? "/system" : route.name === "about" ? "/about" : route.name === "home" ? "/projects" : "";
 
   return (
     <>
@@ -84,6 +86,11 @@ function Shell() {
       <main id="main">
         {route.name === "front" && <Front go={go} />}
         {route.name === "tools" && <Tools go={go} />}
+        {route.name === "widgets" && (
+          <Suspense fallback={null}>
+            <Widgets go={go} />
+          </Suspense>
+        )}
         {route.name === "tool" && (
           <Suspense fallback={null}>
             {route.slug === "saju" && <Saju go={go} />}

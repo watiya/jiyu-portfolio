@@ -1,5 +1,6 @@
 // brainchild.studio 첫 화면 (2026-10-14 개편). 주인공은 토큰 놀이터: 다이얼을 돌리면 견본 화면과 사이트가 같이 바뀌고,
 // 결과를 DESIGN.md·tokens.css·tokens.json 으로 가져간다. 그 아래 재미요소 띠, 그 아래 앱, 맨 끝 연락.
+import { Suspense, lazy } from "react";
 import { useLang } from "../i18n/useLang.ts";
 import { getAppDetails, getApps } from "../i18n/content.ts";
 import { useTokens } from "../tokens/useTokens.ts";
@@ -18,14 +19,20 @@ import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { Radar, Ring } from "../tools/Charts.tsx";
 import { ToolCards } from "./tools/Shell.tsx";
 import { Contact } from "./Home.tsx";
+import { WIDGETS } from "../widgets/meta.ts";
+
+const WIDGET_COUNT = WIDGETS.length;
+
+const WidgetStrip = lazy(() => import("../components/WidgetStrip.tsx").then((m) => ({ default: m.WidgetStrip })));
 
 export function Front({ go }: { go: (href: string) => void }) {
   return (
     <>
       <Playground />
       <Fun go={go} />
+      <WidgetsBand go={go} />
       <Apps go={go} />
-      <Contact go={go} />
+      <Contact go={go} index="05" />
     </>
   );
 }
@@ -200,7 +207,37 @@ function Fun({ go }: { go: (href: string) => void }) {
   );
 }
 
-// ---------- 03 앱 ----------
+// ---------- 03 위젯 ----------
+
+function WidgetsBand({ go }: { go: (href: string) => void }) {
+  const { t } = useLang();
+  const F = t.front.widgets;
+  const ref = useReveal<HTMLElement>();
+  return (
+    <section id="widgets" className="wband container reveal" ref={ref} aria-labelledby="wband-title">
+      <SectionLabel
+        index="03"
+        title={F.kicker}
+        aside={
+          <a href="/widgets" onClick={internalClick(go)} className="seclabel__link">
+            {F.aside(WIDGET_COUNT)} · {F.all} →
+          </a>
+        }
+      />
+      <div className="section__head">
+        <h2 id="wband-title" className="h2">
+          {F.title}
+        </h2>
+        <p className="lede">{F.lede}</p>
+      </div>
+      <Suspense fallback={<div className="wstrip-ph" aria-hidden="true" />}>
+        <WidgetStrip />
+      </Suspense>
+    </section>
+  );
+}
+
+// ---------- 04 앱 ----------
 
 function Apps({ go }: { go: (href: string) => void }) {
   const { lang, t } = useLang();
@@ -221,7 +258,7 @@ function Apps({ go }: { go: (href: string) => void }) {
   return (
     <section id="apps" className="front-apps container reveal" ref={ref} aria-labelledby="front-apps-title">
       <SectionLabel
-        index="03"
+        index="04"
         title={A.kicker}
         aside={
           <a href="/apps" onClick={onClick} className="seclabel__link">

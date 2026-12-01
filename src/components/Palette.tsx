@@ -33,6 +33,7 @@ export function Palette({ go }: { go: (href: string) => void }) {
       { id: "home", label: p.home, hint: "/", group: g.go, run: nav("/") },
       { id: "play", label: t.front.kicker, hint: "/#play", group: g.go, run: nav("/#play") },
       { id: "tools", label: t.toolsPage.title, hint: "/tools", group: g.go, run: nav("/tools") },
+      { id: "widgets", label: t.widgetsPage.title, hint: "/widgets", group: g.go, run: nav("/widgets") },
       ...TOOL_SLUGS.map((s) => ({ id: `tool-${s}`, label: t.toolsPage.items[s].name, hint: `/tools/${s}`, group: g.tools, run: nav(`/tools/${s}`) })),
       { id: "studio", label: p.studio, hint: "/projects", group: g.go, run: nav("/projects") },
       { id: "apps", label: t.sections.apps, hint: "/projects#apps", group: g.go, run: nav("/projects#apps") },

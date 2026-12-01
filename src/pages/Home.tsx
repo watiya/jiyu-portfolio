@@ -380,7 +380,8 @@ function Journey() {
 const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
 
 // 첫 화면(Front)도 같은 연락 섹션을 쓴다
-export function Contact({ go }: { go: (href: string) => void }) {
+// index: 섹션 번호. 첫 화면은 앞에 섹션이 더 있어 번호를 받는다
+export function Contact({ go, index }: { go: (href: string) => void; index?: string }) {
   const { toast } = useTokens();
   const { lang, t } = useLang();
   const time = useClock("Asia/Seoul");
@@ -398,7 +399,7 @@ export function Contact({ go }: { go: (href: string) => void }) {
   };
   return (
     <section id="contact" className="contact container reveal" ref={ref} aria-labelledby="contact-title">
-      <SectionLabel index={HIDE_PRIVATE ? "04" : "06"} title={t.sections.contact} aside={<>{t.contact.aside}</>} />
+      <SectionLabel index={index ?? (HIDE_PRIVATE ? "04" : "06")} title={t.sections.contact} aside={<>{t.contact.aside}</>} />
       <h2 id="contact-title" className="sr-only">
         {t.sections.contact}
       </h2>

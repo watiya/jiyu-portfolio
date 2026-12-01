@@ -1777,3 +1777,98 @@ html[data-motion="off"] .notedraft { animation: none; }
   .inspector__status { width: calc(100vw - 32px); height: auto; min-height: 32px; flex-wrap: wrap; justify-content: center; padding: 6px 8px; white-space: normal; }
   .inspector__hint, .inspector__done { display: none; }
 }
+
+/* ---------- 위젯 (/widgets) ---------- */
+.wdg { padding-block: var(--space-7) var(--space-10); }
+.wdg__live { position: relative; display: grid; gap: var(--space-3); margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border: 1px solid var(--line-default); background: var(--card-bg); justify-items: start; }
+.wdg__live-head { display: flex; align-items: center; gap: var(--space-2); color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+.wdg__live-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--accent-default); animation: wdg-blink calc(var(--duration-3) * 5) ease-in-out infinite alternate; }
+@keyframes wdg-blink { from { opacity: 0.35; } to { opacity: 1; } }
+.wdg__live-note { margin: 0; color: var(--text-default); }
+.wdg__live-vals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); color: var(--text-muted); }
+.wdg__live-vals li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.wdg__live-vals i { width: 12px; height: 12px; border-radius: var(--radius-full); border: 1px solid var(--line-strong); }
+.wdg__layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); margin-top: var(--space-7); align-items: start; }
+@media (min-width: 900px) { .wdg__layout { grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-7); } }
+.wdg__main { min-width: 0; }
+
+/* 선반 목록: 넓은 화면은 왼쪽 세로 목록, 좁은 화면은 위쪽 가로 띠 */
+.wshelf { min-width: 0; }
+.wshelf__cap { margin: 0 0 var(--space-2); color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+.wshelf ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.wshelf ul::-webkit-scrollbar { display: none; }
+.wshelf button { display: inline-flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-full); background: transparent; color: var(--text-muted); font: inherit; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; }
+.wshelf button .mono { color: var(--text-subtle); }
+.wshelf button:hover { color: var(--text-default); background: var(--surface-sunken); }
+.wshelf button[aria-pressed="true"] { background: var(--surface-inverse); color: var(--text-inverse); border-color: var(--surface-inverse); }
+.wshelf button[aria-pressed="true"] .mono { color: color-mix(in oklab, var(--text-inverse) 70%, transparent); }
+@media (min-width: 900px) {
+  .wshelf { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  .wshelf ul { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line-default); }
+  .wshelf li { border-bottom: 1px solid var(--line-default); }
+  .wshelf button { width: 100%; justify-content: space-between; height: 40px; padding: 0 var(--space-3); border: 0; border-radius: 0; box-shadow: inset 0 0 0 0 var(--accent-default); transition: box-shadow var(--duration-2) var(--ease-default), background-color var(--duration-2) var(--ease-default); }
+  .wshelf button[aria-pressed="true"] { background: var(--surface-sunken); color: var(--text-default); box-shadow: inset 3px 0 0 0 var(--accent-default); }
+  .wshelf button[aria-pressed="true"] .mono { color: var(--text-muted); }
+}
+
+.wdg__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.wdg__bar-title { margin: 0; font-size: var(--text-lg); font-family: var(--font-heading); font-weight: var(--heading-weight); }
+.wdg__bar-count { color: var(--text-subtle); }
+.wdg__bar .wseg { margin-left: auto; }
+.wseg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; background: var(--surface-sunken); border-radius: var(--radius-2); }
+.wseg--wrap { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+.wseg button { min-height: 30px; padding: 0 var(--space-3); border: 0; border-radius: calc(var(--radius-2) - 2px); background: transparent; color: var(--text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.wseg button:hover { color: var(--text-default); }
+.wseg button[aria-pressed="true"] { background: var(--card-bg); color: var(--text-default); box-shadow: 0 0 0 1px var(--line-default); }
+
+/* 격자: 한 칸 크기를 컨테이너 폭에서 계산한다. 위젯 크기는 1×1, 2×1, 2×2 */
+.wboardwrap { container-type: inline-size; }
+.wboard { --gap: var(--space-4); --cols: 2; --cell: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); grid-auto-flow: dense; gap: var(--gap); }
+@container (min-width: 520px) { .wboard { --cols: 4; } }
+@container (min-width: 1180px) { .wboard { --cols: 6; } }
+.wcell { position: relative; min-width: 0; min-height: 0; cursor: pointer; }
+.wcell[data-size="medium"] { grid-column: span 2; }
+.wcell[data-size="large"] { grid-column: span 2; grid-row: span 2; }
+.wcell__act { position: absolute; right: 10px; bottom: 10px; z-index: 3; display: flex; gap: 6px; opacity: 0; transform: translateY(4px); transition: opacity var(--duration-2) var(--ease-default), transform var(--duration-2) var(--ease-emphasis); pointer-events: none; }
+.wcell:hover .wcell__act, .wcell:focus-within .wcell__act { opacity: 1; transform: none; pointer-events: auto; }
+.wcell__act button { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text-default); font: inherit; font-size: 11px; cursor: pointer; box-shadow: 0 1px 2px color-mix(in oklab, var(--text-default) 10%, transparent); }
+.wcell__act button:hover { background: var(--surface-inverse); color: var(--text-inverse); border-color: var(--surface-inverse); }
+.wcell[data-size="small"] .wcell__act span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wcell[data-size="small"] .wcell__act button { width: 28px; padding: 0; justify-content: center; }
+@media (hover: none) { .wcell__act { display: none; } }
+html[data-motion="off"] .wcell__act { transition: none; transform: none; }
+.wdg__principles { margin-top: var(--space-7); }
+
+/* 크게 보기 */
+.wmodal { margin: auto; inset: 0; padding: 0; width: min(94vw, 920px); max-height: 92dvh; border: 1px solid var(--line-strong); border-radius: var(--card-radius); background: var(--surface-canvas); color: var(--text-default); overflow: hidden; }
+.wmodal[open] { display: flex; flex-direction: column; animation: wmodal-in var(--duration-3) var(--ease-emphasis); }
+.wmodal::backdrop { background: color-mix(in oklab, var(--text-default) 38%, transparent); animation: wmodal-fade var(--duration-3) var(--ease-default); }
+@keyframes wmodal-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
+@keyframes wmodal-fade { from { opacity: 0; } }
+.wmodal__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5); border-bottom: 1px solid var(--line-default); color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+.wmodal__body { display: grid; gap: var(--space-5); padding: var(--space-5); overflow: auto; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .wmodal__body { grid-template-columns: minmax(0, 1fr) 232px; } }
+.wmodal__stage { width: min(100%, var(--wstage-w, 560px)); justify-self: center; align-self: start; }
+.wmodal__stage[data-size="small"] { aspect-ratio: 1; }
+.wmodal__stage[data-size="medium"] { aspect-ratio: 2 / 1; }
+.wmodal__stage[data-size="large"] { aspect-ratio: 1; }
+.wmodal__side { display: grid; gap: var(--space-5); align-content: start; }
+.wmodal__group { display: grid; gap: var(--space-2); }
+.wmodal__cap { margin: 0; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+.wmodal__btns { display: grid; gap: var(--space-2); }
+.wmodal__note { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
+.wmodal__link { color: var(--text-muted); }
+.wmodal__link:hover { color: var(--text-default); }
+html[data-motion="off"] .wmodal[open], html[data-motion="off"] .wmodal::backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wmodal[open], .wmodal::backdrop, .wdg__live-dot { animation: none; } .wcell__act { transition: none; transform: none; } }
+
+/* 첫 화면 위젯 띠: 같은 격자 규칙, 폭에 따라 보이는 개수가 달라진다 */
+.wband { padding-block: var(--space-7); }
+.wstrip { margin-top: var(--space-6); }
+.wstrip-ph { margin-top: var(--space-6); min-height: 200px; }
+.wstrip .wcell[data-xl] { display: none; }
+@container (min-width: 1000px) {
+  .wboard--strip { --cols: 6; }
+  .wstrip .wcell[data-xl] { display: block; }
+}
+@container (max-width: 519px) { .wstrip .wcell[data-size="medium"] { grid-column: span 2; } }

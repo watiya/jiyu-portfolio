@@ -61,6 +61,8 @@ export function buildRoutes({ cases, appDetails, works, canvasSlugs, ui, lang = 
     generic("/projects", ui.titles.home),
     // 재미요소 목록과 도구 넷
     generic("/tools", ui.titles.tools),
+    // 대시보드 위젯 모음
+    generic("/widgets", ui.titles.widgets),
     ...TOOL_SLUGS.map((s): RouteMeta => ({ path: `/tools/${s}`, title: ui.titles.tool(ui.toolsPage.items[s].name), description: ui.toolsPage.items[s].line, ogDescription: ui.toolsPage.items[s].line, image: image(DEFAULT_IMAGE) })),
     generic("/cases", ui.titles.cases),
     generic("/apps", ui.titles.apps),
