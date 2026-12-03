@@ -7,6 +7,8 @@ role: Design and build
 summary: Once AI starts making screens, keeping design rules cannot end at a person's eye. The rules live in one file, and the docs, the checker and the guidance for AI are all generated from it. It went onto two apps of my own, where hardcoded colors were gathered into tokens, and an edit hook now stops new violations.
 image: before-after
 imageCaption: The before and after on the harness tab of the public site. A transfer-confirm screen that breaks the rules on purpose goes from 42 violations to 14 after auto-fix, then 0 after hand fixes. The numbered pins are where the violations are.
+shot: figma-widget
+shotCaption: The debit card widget redrawn in Figma from the harness components and variables alone. The frame and badge are components, and the colors and sizes of the donut and text are variables, so pushing new dial values changes it too.
 figure: ai-design-harness
 figureCaption: Rules are written in one file only. The doc people read, the guidance and lookup server for AI, and the checker config all come from it, and the check runs in two places, right after an edit and on the PR.
 ---

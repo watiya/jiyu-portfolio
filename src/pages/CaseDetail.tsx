@@ -125,6 +125,12 @@ export function CaseDetail({ slug, go }: { slug: string; go: (href: string) => v
             </figure>
           )}
           <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} onClick={proseClick} />
+          {doc.shot && (
+            <figure className="caseimg" data-token="line.default radius.2">
+              <img src={doc.shot.src} alt="" width={1440} loading="lazy" decoding="async" />
+              <figcaption dangerouslySetInnerHTML={{ __html: inline(doc.shot.caption) }} onClick={proseClick} />
+            </figure>
+          )}
           {doc.figure && <CaseFigure id={doc.figure.id} caption={doc.figure.caption} lang={lang} label={C.figure} />}
         </div>
       </div>

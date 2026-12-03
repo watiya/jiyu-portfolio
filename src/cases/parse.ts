@@ -17,6 +17,8 @@ export type CaseDoc = {
   metrics: Metric[];
   /** 실제 화면. src 는 /cases/<slug>/<id>.webp */
   image?: { src: string; caption: string };
+  /** 본문 뒤에 붙는 두 번째 화면. 프론트매터 shot · shotCaption */
+  shot?: { src: string; caption: string };
   /** 설명 도해의 id. 파일은 figures/<id>-<lang>.svg 와 -narrow. 내용은 화면이 열릴 때 따로 불러온다(번들 분리) */
   figure?: { id: string; caption: string };
   html: string;
@@ -104,12 +106,14 @@ export function buildCase(raw: string, lang: string, where: string, hasFigure: H
   const slug = text(front, "slug", where);
   const rawMetrics = Array.isArray(front.metrics) ? front.metrics : [];
 
-  let image: CaseDoc["image"];
-  const imageId = typeof front.image === "string" ? front.image : null;
-  if (imageId) {
-    if (!hasImage(slug, imageId)) throw new Error(`${where}: image '${imageId}' 의 파일이 없다 (public/cases/${slug}/${imageId}.webp)`);
-    image = { src: `/cases/${slug}/${imageId}.webp`, caption: text(front, "imageCaption", where) };
-  }
+  const readImage = (key: "image" | "shot"): CaseDoc["image"] => {
+    const id = typeof front[key] === "string" ? (front[key] as string) : null;
+    if (!id) return undefined;
+    if (!hasImage(slug, id)) throw new Error(`${where}: ${key} '${id}' 의 파일이 없다 (public/cases/${slug}/${id}.webp)`);
+    return { src: `/cases/${slug}/${id}.webp`, caption: text(front, `${key}Caption`, where) };
+  };
+  const image = readImage("image");
+  const shot = readImage("shot");
 
   let figure: CaseDoc["figure"];
   const figureId = typeof front.figure === "string" ? front.figure : null;
@@ -127,6 +131,7 @@ export function buildCase(raw: string, lang: string, where: string, hasFigure: H
     summary: text(front, "summary", where),
     metrics: rawMetrics.map((m) => toMetric(m.path, m.label, where)),
     image,
+    shot,
     figure,
     html: renderMarkdown(body, where),
   };

@@ -18,7 +18,7 @@ const CASE_IMAGES: Record<string, string[]> = {
   "design-system-in-code": ["design-system-tokens"],
   "exposure-as-a-build": ["valuation-entry"],
   starground: ["picks"],
-  "ai-design-harness": ["before-after"],
+  "ai-design-harness": ["before-after", "figma-widget"],
 };
 
 const figures: Record<string, string> = Object.fromEntries(readdirSync(join(CONTENT, "figures")).map((f) => [f.replace(/\.svg$/, ""), readFileSync(join(CONTENT, "figures", f), "utf8")]));
@@ -60,11 +60,12 @@ test("모든 사례에 제목·역할·요약·본문·도해(넓은 판과 좁�
 });
 
 test("이미지 경로의 파일이 public 에 있다", () => {
-  for (const d of ko) if (d.image) assert.ok(existsSync(join(PUBLIC, d.image.src)), d.image.src);
+  for (const d of ko) for (const img of [d.image, d.shot]) if (img) assert.ok(existsSync(join(PUBLIC, img.src)), img.src);
   // 반대로, 적어 둔 이미지는 모두 어떤 사례가 쓴다
   for (const [slug, ids] of Object.entries(CASE_IMAGES)) {
     const d = ko.find((x) => x.slug === slug);
-    assert.ok(d?.image && ids.includes(d.image.src.split("/").pop()!.replace(".webp", "")), slug);
+    const used = [d?.image, d?.shot].filter(Boolean).map((img) => img!.src.split("/").pop()!.replace(".webp", ""));
+    for (const id of ids) assert.ok(used.includes(id), `${slug}/${id}`);
   }
 });
 
