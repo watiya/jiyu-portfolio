@@ -5,13 +5,13 @@ import type { Lang } from "./lang.ts";
 const en = {
   // 공통
   skip: "Skip to content",
-  siteName: "Brainchild",
+  siteName: "BrainChild",
   tagline: "Small apps from everyday life, tied together by one design system",
   metaDescription:
     "Small apps from everyday life, tied together by one design system. Every app has its own color. This site wears it.",
   // 첫 화면 (brainchild.studio): 토큰 놀이터 > 재미요소 > 앱
   front: {
-    title: "Brainchild | Token playground",
+    title: "BrainChild | Token playground",
     kicker: "Token playground",
     aside: "free · no sign-up · nothing stored",
     h1: "Turn the dials. A design system comes out.",
@@ -292,7 +292,7 @@ const en = {
   // 소개 (/about): 무엇인지, 화면을 읽는 기준, 앱별 처리방침
   aboutPage: {
     title: "About",
-    lede: "Brainchild is a set of small apps that start from everyday snags, and the one design system they share. Planning, screens, and code are made together by the team, Brainchild Works.",
+    lede: "BrainChild is a set of small apps that start from everyday snags, and the one design system they share. Planning, screens, and code are made together by the team, Brainchild Works.",
     readTitle: "How to read these pages",
     read: [
       { label: "Screens", body: "Most screens are captures of the running app. A few come from the design canvas, drawn before the build." },
@@ -575,22 +575,22 @@ const en = {
   },
   // 문서 제목
   titles: {
-    tools: "For fun | Brainchild",
-    widgets: "Widgets | Brainchild",
-    tool: (name: string) => `${name} | Brainchild`,
-    home: "Brainchild | Design Engineer",
-    writing: "Writing | Brainchild",
-    cases: "Case studies | Brainchild",
-    case: (title: string) => `${title} | Brainchild`,
-    work: "Work | Brainchild",
-    apps: "Apps | Brainchild",
-    system: "System | Brainchild",
-    about: "About | Brainchild",
-    resume: "Resume | Brainchild",
-    app: (name: string) => `${name} | Brainchild`,
-    workDetail: (name: string) => `${name} | Work | Brainchild`,
-    canvas: (name: string) => `${name} | Canvas | Brainchild`,
-    notFound: "Not found | Brainchild",
+    tools: "For fun | BrainChild",
+    widgets: "Widgets | BrainChild",
+    tool: (name: string) => `${name} | BrainChild`,
+    home: "BrainChild | Design Engineer",
+    writing: "Writing | BrainChild",
+    cases: "Case studies | BrainChild",
+    case: (title: string) => `${title} | BrainChild`,
+    work: "Work | BrainChild",
+    apps: "Apps | BrainChild",
+    system: "System | BrainChild",
+    about: "About | BrainChild",
+    resume: "Resume | BrainChild",
+    app: (name: string) => `${name} | BrainChild`,
+    workDetail: (name: string) => `${name} | Work | BrainChild`,
+    canvas: (name: string) => `${name} | Canvas | BrainChild`,
+    notFound: "Not found | BrainChild",
   },
 };
 
@@ -598,11 +598,11 @@ export type UI = typeof en;
 
 const ko: UI = {
   skip: "본문으로 건너뛰기",
-  siteName: "Brainchild",
+  siteName: "BrainChild",
   tagline: "생활에서 나온 작은 앱들을 하나의 디자인 시스템으로 묶습니다",
   metaDescription: "생활에서 나온 작은 앱들을 하나의 디자인 시스템으로 묶는 곳입니다. 앱마다 색이 있고, 이 사이트는 그 색을 입습니다.",
   front: {
-    title: "Brainchild | 토큰 놀이터",
+    title: "BrainChild | 토큰 놀이터",
     kicker: "토큰 놀이터",
     aside: "무료 · 가입 없음 · 저장 안 함",
     h1: "다이얼을 돌리면 디자인 시스템 한 벌이 나옵니다.",
@@ -867,7 +867,7 @@ const ko: UI = {
   },
   aboutPage: {
     title: "소개",
-    lede: "Brainchild는 생활 속 작은 불편에서 출발한 앱들과, 그 앱들이 함께 쓰는 디자인 시스템 하나입니다. 기획과 화면, 코드를 팀 Brainchild Works가 함께 만듭니다.",
+    lede: "BrainChild는 생활 속 작은 불편에서 출발한 앱들과, 그 앱들이 함께 쓰는 디자인 시스템 하나입니다. 기획과 화면, 코드를 팀 Brainchild Works가 함께 만듭니다.",
     readTitle: "이 페이지를 읽는 법",
     read: [
       { label: "화면", body: "대부분 실제로 도는 앱의 캡처입니다. 일부는 만들기 전 설계 캔버스에서 그린 화면입니다." },
@@ -1132,22 +1132,22 @@ const ko: UI = {
     hintLang: "English",
   },
   titles: {
-    tools: "재미 요소 | Brainchild",
-    widgets: "위젯 | Brainchild",
-    tool: (name) => `${name} | Brainchild`,
-    home: "Brainchild | 디자인 엔지니어",
-    writing: "글 | Brainchild",
-    cases: "사례 | Brainchild",
-    case: (title) => `${title} | Brainchild`,
-    work: "작업 | Brainchild",
-    apps: "앱 | Brainchild",
-    system: "시스템 | Brainchild",
-    about: "소개 | Brainchild",
-    resume: "이력서 | Brainchild",
-    app: (name) => `${name} | Brainchild`,
-    workDetail: (name) => `${name} | 작업 | Brainchild`,
-    canvas: (name) => `${name} | 캔버스 | Brainchild`,
-    notFound: "없는 경로 | Brainchild",
+    tools: "재미 요소 | BrainChild",
+    widgets: "위젯 | BrainChild",
+    tool: (name) => `${name} | BrainChild`,
+    home: "BrainChild | 디자인 엔지니어",
+    writing: "글 | BrainChild",
+    cases: "사례 | BrainChild",
+    case: (title) => `${title} | BrainChild`,
+    work: "작업 | BrainChild",
+    apps: "앱 | BrainChild",
+    system: "시스템 | BrainChild",
+    about: "소개 | BrainChild",
+    resume: "이력서 | BrainChild",
+    app: (name) => `${name} | BrainChild`,
+    workDetail: (name) => `${name} | 작업 | BrainChild`,
+    canvas: (name) => `${name} | 캔버스 | BrainChild`,
+    notFound: "없는 경로 | BrainChild",
   },
 };
 

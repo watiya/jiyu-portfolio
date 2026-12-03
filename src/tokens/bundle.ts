@@ -17,7 +17,7 @@ const dialLine = (d: Dials) =>
 
 export function toAgentBundle(tokens: Tokens, notes: Note[], link: string): string {
   const lines = [
-    "# Brainchild token handoff",
+    "# BrainChild token handoff",
     "",
     `- Theme link: ${link}`,
     `- Dials: ${dialLine(tokens.dials)}`,
