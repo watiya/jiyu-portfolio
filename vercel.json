@@ -289,6 +289,26 @@
       "source": "/contact",
       "destination": "/projects#contact",
       "permanent": true
+    },
+    {
+      "source": "/cases",
+      "destination": "https://work.brainchild.kr/",
+      "permanent": false
+    },
+    {
+      "source": "/cases/:slug",
+      "destination": "https://work.brainchild.kr/?work=:slug",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "https://work.brainchild.kr/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/:slug/:rest*",
+      "destination": "https://work.brainchild.kr/?work=:slug",
+      "permanent": false
     }
   ],
   "rewrites": [
