@@ -1,0 +1,38 @@
+<svg viewBox="0 0 360 612" xmlns="http://www.w3.org/2000/svg" fill="none" font-family="inherit" role="img" aria-label="One rules file generates the doc, the AI guidance and the checker, which runs in two places">
+<style>
+.fx-t1{fill:var(--text-default,#191a1b)}
+.fx-t2{fill:var(--text-muted,#3a3d44)}
+.fx-t3{fill:var(--text-subtle,#62666d)}
+.fx-card{fill:var(--surface-sunken,#f2f3f5);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-inset{fill:var(--surface-raised,#fff);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-key{fill:var(--accent-default,#08090a)}
+.fx-on{fill:var(--accent-on,#fff)}
+.fx-acc{fill:var(--accent-text,#2b62ef)}
+.fx-ln{fill:none;stroke:var(--text-subtle,#62666d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fx-ln-on{fill:none;stroke:var(--accent-on,#fff);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<text x="0" y="14" font-size="12" font-weight="500" class="fx-t3">01 Source</text>
+<rect x="0" y="28" width="360" height="84" rx="8" class="fx-key"/>
+<text x="18" y="58" font-size="18" font-weight="700" class="fx-on">rules.ts</text>
+<text x="18" y="80" font-size="14" class="fx-on" opacity="0.85">11 rules</text>
+<text x="18" y="100" font-size="12.5" class="fx-on" opacity="0.72">reasons and examples</text>
+<text x="0" y="146" font-size="12" font-weight="500" class="fx-t3">02 Readers</text>
+<rect x="0" y="158" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="180" font-size="15" font-weight="600" class="fx-t1">DESIGN.md</text>
+<text x="18" y="199" font-size="13" class="fx-t3">the doc people read</text>
+<rect x="0" y="222" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="244" font-size="15" font-weight="600" class="fx-t1">llms.txt, MCP server</text>
+<text x="18" y="263" font-size="13" class="fx-t3">AI reads and queries</text>
+<rect x="0" y="286" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="308" font-size="15" font-weight="600" class="fx-acc">ds-lint</text>
+<text x="18" y="327" font-size="13" class="fx-t3">the checker and its config</text>
+<text x="0" y="372" font-size="12" font-weight="500" class="fx-t3">03 Where it checks</text>
+<rect x="0" y="384" width="360" height="52" rx="8" class="fx-card"/>
+<text x="18" y="406" font-size="15" font-weight="600" class="fx-t1">Hook on edit</text>
+<text x="18" y="425" font-size="13" class="fx-t3">hands violations back to AI</text>
+<rect x="0" y="448" width="360" height="52" rx="8" class="fx-card"/>
+<text x="18" y="470" font-size="15" font-weight="600" class="fx-t1">PR check</text>
+<text x="18" y="489" font-size="13" class="fx-t3">score, fails on new ones</text>
+<circle cx="8" cy="548" r="8" class="fx-key"/><path d="M4.6 548.2 L7.2 550.7 L11.5 545.6" class="fx-ln-on"/>
+<text x="24" y="552.9" font-size="13.5" font-weight="500" class="fx-t2">Change a rule once, at the source</text>
+</svg>

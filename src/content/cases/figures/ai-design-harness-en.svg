@@ -1,0 +1,43 @@
+<svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" fill="none" font-family="inherit" role="img" aria-label="One rules file generates the doc, the AI guidance and the checker, which runs in two places">
+<style>
+.fx-t1{fill:var(--text-default,#191a1b)}
+.fx-t2{fill:var(--text-muted,#3a3d44)}
+.fx-t3{fill:var(--text-subtle,#62666d)}
+.fx-card{fill:var(--surface-sunken,#f2f3f5);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-inset{fill:var(--surface-raised,#fff);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-key{fill:var(--accent-default,#08090a)}
+.fx-on{fill:var(--accent-on,#fff)}
+.fx-acc{fill:var(--accent-text,#2b62ef)}
+.fx-ln{fill:none;stroke:var(--text-subtle,#62666d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fx-ln-on{fill:none;stroke:var(--accent-on,#fff);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<text x="0" y="14" font-size="12" font-weight="500" class="fx-t3">01 Source</text>
+<rect x="0" y="72" width="200" height="112" rx="8" class="fx-key"/>
+<text x="20" y="108" font-size="18" font-weight="700" class="fx-on">rules.ts</text>
+<text x="20" y="136" font-size="14" class="fx-on" opacity="0.85">11 rules</text>
+<text x="20" y="160" font-size="12.5" class="fx-on" opacity="0.72">reasons and examples</text>
+<text x="262" y="14" font-size="12" font-weight="500" class="fx-t3">02 Readers</text>
+<text x="590" y="14" font-size="12" font-weight="500" class="fx-t3">03 Where it checks</text>
+<path d="M210 128 C236 128 236 56 252 56" class="fx-ln"/><path d="M246 51.5 L252 56 L246 60.5" class="fx-ln"/>
+<rect x="262" y="28" width="250" height="56" rx="8" class="fx-inset"/>
+<text x="280" y="52" font-size="15" font-weight="600" class="fx-t1">DESIGN.md</text>
+<text x="280" y="72" font-size="13" class="fx-t3">the doc people read</text>
+<path d="M210 128 C236 128 236 126 252 126" class="fx-ln"/><path d="M246 121.5 L252 126 L246 130.5" class="fx-ln"/>
+<rect x="262" y="98" width="250" height="56" rx="8" class="fx-inset"/>
+<text x="280" y="122" font-size="15" font-weight="600" class="fx-t1">llms.txt, MCP server</text>
+<text x="280" y="142" font-size="13" class="fx-t3">AI reads and queries</text>
+<path d="M210 128 C236 128 236 196 252 196" class="fx-ln"/><path d="M246 191.5 L252 196 L246 200.5" class="fx-ln"/>
+<rect x="262" y="168" width="250" height="56" rx="8" class="fx-inset"/>
+<text x="280" y="192" font-size="15" font-weight="600" class="fx-acc">ds-lint</text>
+<text x="280" y="212" font-size="13" class="fx-t3">the checker and its config</text>
+<path d="M512 196 C548 196 548 91 572 91" class="fx-ln"/><path d="M574 86.5 L580 91 L574 95.5" class="fx-ln"/>
+<rect x="590" y="63" width="290" height="56" rx="8" class="fx-card"/>
+<text x="608" y="87" font-size="15" font-weight="600" class="fx-t1">Hook on edit</text>
+<text x="608" y="107" font-size="13" class="fx-t3">hands violations back to AI</text>
+<path d="M512 196 C548 196 548 161 572 161" class="fx-ln"/><path d="M574 156.5 L580 161 L574 165.5" class="fx-ln"/>
+<rect x="590" y="133" width="290" height="56" rx="8" class="fx-card"/>
+<text x="608" y="157" font-size="15" font-weight="600" class="fx-t1">PR check</text>
+<text x="608" y="177" font-size="13" class="fx-t3">score, fails on new ones</text>
+<circle cx="8" cy="268" r="8" class="fx-key"/><path d="M4.6 268.2 L7.2 270.7 L11.5 265.6" class="fx-ln-on"/>
+<text x="24" y="272.9" font-size="13.5" font-weight="500" class="fx-t2">Change a rule once, at the source</text>
+</svg>

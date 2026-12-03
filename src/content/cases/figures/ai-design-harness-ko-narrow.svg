@@ -1,0 +1,38 @@
+<svg viewBox="0 0 360 612" xmlns="http://www.w3.org/2000/svg" fill="none" font-family="inherit" role="img" aria-label="규칙 한 파일에서 문서, AI 안내, 검사기가 나오고 두 자리에서 검사하는 흐름">
+<style>
+.fx-t1{fill:var(--text-default,#191a1b)}
+.fx-t2{fill:var(--text-muted,#3a3d44)}
+.fx-t3{fill:var(--text-subtle,#62666d)}
+.fx-card{fill:var(--surface-sunken,#f2f3f5);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-inset{fill:var(--surface-raised,#fff);stroke:var(--line-default,#ccd3dd);stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-key{fill:var(--accent-default,#08090a)}
+.fx-on{fill:var(--accent-on,#fff)}
+.fx-acc{fill:var(--accent-text,#2b62ef)}
+.fx-ln{fill:none;stroke:var(--text-subtle,#62666d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fx-ln-on{fill:none;stroke:var(--accent-on,#fff);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<text x="0" y="14" font-size="12" font-weight="500" class="fx-t3">01 원천</text>
+<rect x="0" y="28" width="360" height="84" rx="8" class="fx-key"/>
+<text x="18" y="58" font-size="18" font-weight="700" class="fx-on">rules.ts</text>
+<text x="18" y="80" font-size="14" class="fx-on" opacity="0.85">규칙 11개</text>
+<text x="18" y="100" font-size="12.5" class="fx-on" opacity="0.72">이유 · 예 · 예외 표시</text>
+<text x="0" y="146" font-size="12" font-weight="500" class="fx-t3">02 읽는 쪽</text>
+<rect x="0" y="158" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="180" font-size="15" font-weight="600" class="fx-t1">DESIGN.md</text>
+<text x="18" y="199" font-size="13" class="fx-t3">사람이 읽는 문서</text>
+<rect x="0" y="222" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="244" font-size="15" font-weight="600" class="fx-t1">llms.txt · MCP 서버</text>
+<text x="18" y="263" font-size="13" class="fx-t3">AI 가 읽고 조회</text>
+<rect x="0" y="286" width="360" height="52" rx="8" class="fx-inset"/>
+<text x="18" y="308" font-size="15" font-weight="600" class="fx-acc">ds-lint</text>
+<text x="18" y="327" font-size="13" class="fx-t3">검사기와 설정</text>
+<text x="0" y="372" font-size="12" font-weight="500" class="fx-t3">03 검사하는 자리</text>
+<rect x="0" y="384" width="360" height="52" rx="8" class="fx-card"/>
+<text x="18" y="406" font-size="15" font-weight="600" class="fx-t1">편집 직후 훅</text>
+<text x="18" y="425" font-size="13" class="fx-t3">막지 않고 위반을 AI 에게 돌려줌</text>
+<rect x="0" y="448" width="360" height="52" rx="8" class="fx-card"/>
+<text x="18" y="470" font-size="15" font-weight="600" class="fx-t1">PR 검사</text>
+<text x="18" y="489" font-size="13" class="fx-t3">점수 댓글, 새 위반이면 실패</text>
+<circle cx="8" cy="548" r="8" class="fx-key"/><path d="M4.6 548.2 L7.2 550.7 L11.5 545.6" class="fx-ln-on"/>
+<text x="24" y="552.9" font-size="13.5" font-weight="500" class="fx-t2">고칠 때는 원천 한 곳만 고치고 다시 만든다</text>
+</svg>

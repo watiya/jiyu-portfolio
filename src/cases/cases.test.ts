@@ -18,6 +18,7 @@ const CASE_IMAGES: Record<string, string[]> = {
   "design-system-in-code": ["design-system-tokens"],
   "exposure-as-a-build": ["valuation-entry"],
   starground: ["picks"],
+  "ai-design-harness": ["before-after"],
 };
 
 const figures: Record<string, string> = Object.fromEntries(readdirSync(join(CONTENT, "figures")).map((f) => [f.replace(/\.svg$/, ""), readFileSync(join(CONTENT, "figures", f), "utf8")]));
@@ -33,16 +34,16 @@ function read(lang: "ko" | "en") {
 const ko = read("ko");
 const en = read("en");
 
-test("사례 11편, ko 와 en 의 슬러그·순서가 같다", () => {
-  assert.equal(ko.length, 11);
-  assert.equal(en.length, 11);
+test("사례 12편, ko 와 en 의 슬러그·순서가 같다", () => {
+  assert.equal(ko.length, 12);
+  assert.equal(en.length, 12);
   assert.deepEqual(
     ko.map((d) => d.slug),
     en.map((d) => d.slug),
   );
   assert.deepEqual(
     ko.map((d) => d.order),
-    Array.from({ length: 11 }, (_, i) => i + 1),
+    Array.from({ length: 12 }, (_, i) => i + 1),
   );
 });
 
@@ -88,8 +89,8 @@ test("마크다운 렌더: 문단·절·목록·강조·코드, 미지원은 던
   assert.equal(renderMarkdown("<b>x</b>", "t"), "<p>&lt;b&gt;x&lt;/b&gt;</p>");
 });
 
-test("작업 57건: 분류가 다섯 중 하나, 표지는 디스크에, 사례 링크는 실제 사례로", () => {
-  assert.equal(WORKS.length, 57);
+test("작업 58건: 분류가 다섯 중 하나, 표지는 디스크에, 사례 링크는 실제 사례로", () => {
+  assert.equal(WORKS.length, 58);
   const slugs = new Set(ko.map((d) => d.slug));
   const seen = new Set<string>();
   for (const w of WORKS) {

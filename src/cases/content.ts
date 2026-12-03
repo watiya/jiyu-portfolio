@@ -9,6 +9,7 @@ export const CASE_IMAGES: Record<string, string[]> = {
   "design-system-in-code": ["design-system-tokens"],
   "exposure-as-a-build": ["valuation-entry"],
   starground: ["picks"],
+  "ai-design-harness": ["before-after"],
 };
 export const hasCaseImage = (slug: string, id: string) => CASE_IMAGES[slug]?.includes(id) ?? false;
 
