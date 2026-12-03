@@ -22,7 +22,7 @@ for AI, and the checker config. Fix one and forget two, and you have three sets 
 
 ## The call: one source for the rules
 
-The rules went into a single file, `rules/rules.ts`. There are eleven of them.
+The rules went into a single file, `rules/rules.ts`. There are twelve of them. The two Korean speech-style rules are alternatives, one per app, so eleven apply to any one app.
 No colors outside tokens, type sizes only from the scale, spacing in multiples of 4,
 touch targets of 44px or more, text contrast of 4.5:1, and so on. Each rule carries its reason,
 a good example, a bad example and the way to mark an exception.
@@ -47,6 +47,14 @@ and a check action that leaves a score on every PR all sit on the same source.
 **One dial moves the tokens together.** Turn color, radius, type, density or motion and the tokens
 of every screen change with it, and the engine keeps text contrast at 4.5:1 on its own.
 Keeping the rules and changing the design happen on the same tokens.
+
+**Figma uses the same tokens.** The dial values go into Figma as 79 variables, and values a designer
+changes in Figma are read back into the dial. Through the Figma MCP they went into a real file, then the
+button radius and brand color were changed in Figma and read back, and only those two values moved on the dial.
+Variables with the same name are updated in place, so pushing again does not add more.
+Shared components such as the button, card, text field and widget frame were built as Figma components bound
+to those variables, and all 39 widgets were captured by domain as editable layers. The widget captures are a
+visual reference, so they are not bound to the variables.
 
 **A public showcase to touch.** 39 widgets in five domains, all moving in real time.
 Three things can be taken away: a token export, a starter zip that unpacks the same checker, hook and
