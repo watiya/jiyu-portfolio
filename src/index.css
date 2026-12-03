@@ -29,6 +29,8 @@
 }
 html[lang="ko"] { --heading-tracking: var(--heading-tracking-hangul, -0.015em); }
 html[lang="ko"] body { word-break: keep-all; line-break: strict; }
+/* 한국어 문구는 문장마다 줄을 바꾼다(src/i18n/lines.ts 가 넣은 \n). 명시도 0 이라 nowrap 을 쓴 클래스가 이긴다 */
+:where(html[lang="ko"]) :where(p, dd, li, figcaption, blockquote) { white-space: pre-line; text-wrap: pretty; }
 /* 한글 대체 서체에는 이탤릭이 없다. 기울임을 합성하지 않고 바로 세운다 (Instrument Serif 의 라틴은 진짜 이탤릭 유지) */
 html[lang="ko"] { font-synthesis: none; }
 @media (min-width: 768px) {

@@ -1,6 +1,7 @@
 // 타로 (/tools/tarot). 질문은 화면에만 있고 어디로도 가지 않는다. 카드는 crypto 난수로 뽑고, 공유 코드에는 카드 번호와 방향만 담는다.
 import { useEffect, useState } from "react";
 import { useLang } from "../../i18n/useLang.ts";
+import { breakSentences } from "../../i18n/lines.ts";
 import { useTokens } from "../../tokens/useTokens.ts";
 import { CARDS, decodeTarot, draw, encodeTarot, summarize, type Draw, type Shape, type Spread } from "../../tools/tarot.ts";
 import { copyText, readCode, shareUrl, writeCode } from "../../tools/share.ts";
@@ -160,14 +161,14 @@ export function Tarot({ go }: { go: (href: string) => void }) {
                       {c.name[lang]} · {d.rev ? R.reversed : R.upright}
                     </span>
                     <span className="tres__words">{m.words[lang]}</span>
-                    <p className="tres__line">{m.line[lang]}</p>
+                    <p className="tres__line">{breakSentences(m.line[lang])}</p>
                   </li>
                 );
               })}
             </ol>
             <div className="tres__sum" data-token="card.bg card.line card.radius">
               <span className="mono fx__label">{R.summary}</span>
-              <p>{summarize(draws, lang)}</p>
+              <p>{breakSentences(summarize(draws, lang))}</p>
             </div>
             <ToolActions naro={naroLink("tarot")}>
               <button type="button" className="btn btn--ghost btn--sm" onClick={() => void share()}>

@@ -4,6 +4,7 @@ import { APPS_KO, JOURNEY_KO, NOW_KO, STEPS_KO, WRITING_KO } from "../data.ko.ts
 import { APP_DETAILS, type AppDetail } from "../appDetails.ts";
 import { APP_DETAILS_KO } from "../appDetails.ko.ts";
 import type { Lang } from "./lang.ts";
+import { breakKo } from "./lines.ts";
 
 export type LocalApp = App & { koName?: string };
 
@@ -11,12 +12,12 @@ export function getApps(lang: Lang): LocalApp[] {
   if (lang === "en") return APPS;
   return APPS.map((a) => {
     const k = APPS_KO[a.name];
-    return k ? { ...a, badge: k.badge, kind: k.kind, note: k.note, line: k.line, koName: k.koName } : a;
+    return k ? { ...a, badge: k.badge, kind: k.kind, note: k.note, line: breakKo(k.line), koName: k.koName } : a;
   });
 }
 
 export function getSteps(lang: Lang) {
-  return lang === "en" ? STEPS : STEPS.map((s, i) => STEPS_KO[i] ?? s);
+  return lang === "en" ? STEPS : STEPS.map((s, i) => (STEPS_KO[i] ? breakKo(STEPS_KO[i]) : s));
 }
 
 export function getJourney(lang: Lang) {
@@ -47,7 +48,8 @@ export function formatDay(iso: string, lang: Lang): string {
 export function getAppDetails(lang: Lang): AppDetail[] {
   if (lang === "en") return APP_DETAILS;
   return APP_DETAILS.map((d) => {
-    const k = APP_DETAILS_KO[d.slug];
+    const raw = APP_DETAILS_KO[d.slug];
+    const k = raw && breakKo(raw);
     return k ? { ...d, title: k.title, dek: k.dek, date: k.date, meta: k.meta, sections: k.sections, day: k.day?.map((s, i) => ({ ...s, shot: d.day?.[i]?.shot })) ?? d.day } : d;
   });
 }

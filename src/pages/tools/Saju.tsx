@@ -1,6 +1,7 @@
 // 사주 풀이 (/tools/saju). 입력은 브라우저 안에서 끝나고, 공유 링크(r=s...)에는 날짜·시·달력만 담긴다.
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLang } from "../../i18n/useLang.ts";
+import { breakSentences } from "../../i18n/lines.ts";
 import { useTokens } from "../../tokens/useTokens.ts";
 import { internalClick } from "../../router.ts";
 import { computeSaju, decodeSaju, encodeSaju, DAY_MASTER, ELEMENTS, ELEMENT_META, ELEMENT_TEXT, type Pillar, type SajuInput, type SajuResult } from "../../tools/saju.ts";
@@ -141,7 +142,7 @@ export function SajuResultView({ result, compact = false }: { result: SajuResult
       <div className="sres__dm">
         <span className="mono sres__label">{S.dayMaster}</span>
         <p className="sres__dmname h2">{dm.name[lang]}</p>
-        {!compact && <p className="sres__dmline">{dm.line[lang]}</p>}
+        {!compact && <p className="sres__dmline">{breakSentences(dm.line[lang])}</p>}
       </div>
       <div className="sres__el">
         <div className="sres__radar">
@@ -152,9 +153,9 @@ export function SajuResultView({ result, compact = false }: { result: SajuResult
           <Stack items={ELEMENTS.map((e) => ({ label: `${ELEMENT_META[e].ko} ${result.percent[e]}%`, pct: result.percent[e], hue: ELEMENT_META[e].hue }))} />
           <dl className="sres__dl">
             <dt className="mono">{S.strong}</dt>
-            <dd>{strongText}</dd>
+            <dd>{breakSentences(strongText)}</dd>
             <dt className="mono">{S.missing}</dt>
-            <dd>{missingText}</dd>
+            <dd>{breakSentences(missingText)}</dd>
           </dl>
         </div>
       </div>

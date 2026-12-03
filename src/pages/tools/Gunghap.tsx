@@ -1,6 +1,7 @@
 // 궁합 (/tools/gunghap). 두 사람의 사주를 겹친다. 공유 코드 g<a>_<b> 에는 두 날짜만 담기고 이름은 담기지 않는다.
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLang } from "../../i18n/useLang.ts";
+import { breakSentences } from "../../i18n/lines.ts";
 import { useTokens } from "../../tokens/useTokens.ts";
 import { internalClick } from "../../router.ts";
 import { computeSaju, decodeSaju, encodeSaju, ELEMENTS, ELEMENT_META, type SajuInput } from "../../tools/saju.ts";
@@ -131,7 +132,7 @@ export function Gunghap({ go }: { go: (href: string) => void }) {
                 {byKind(k).length ? (
                   <ul role="list">
                     {byKind(k).map((n, i) => (
-                      <li key={i}>{n.text[lang]}</li>
+                      <li key={i}>{breakSentences(n.text[lang])}</li>
                     ))}
                   </ul>
                 ) : (

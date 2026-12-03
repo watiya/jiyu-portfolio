@@ -1,6 +1,7 @@
 // 성향 검사 (/tools/mbti). 스무 문항 5점 척도. 결과는 유형·네 축 막대·설명이고, 끝은 이 사이트의 다이얼로 이어진다.
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLang } from "../../i18n/useLang.ts";
+import { breakSentences } from "../../i18n/lines.ts";
 import { useTokens } from "../../tokens/useTokens.ts";
 import { PRESETS } from "../../tokens/engine.ts";
 import { AXES, AXIS_META, QUESTIONS, TYPES, decodeMbti, dialsOf, encodeMbti, scoreMbti, type MbtiResult } from "../../tools/mbti.ts";
@@ -109,7 +110,7 @@ export function Mbti({ go }: { go: (href: string) => void }) {
               {result.type}
             </p>
             <p className="mres__name h2">{info.name[lang]}</p>
-            <p className="mres__line">{info.line[lang]}</p>
+            <p className="mres__line">{breakSentences(info.line[lang])}</p>
           </div>
           <div className="mres__axes" data-token="surface.raised line.default">
             <span className="mono fx__label">{M.axes}</span>
