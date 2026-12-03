@@ -7,11 +7,6 @@ role: Product management, delivery operations and internal portal design
 summary: Several gates mean each one becomes negotiable. Reduced to one there is nothing left to negotiate, and how far that one gate has come is answered by a screen rather than by a person.
 figure: delivery-operations
 figureCaption: With several gates each one becomes negotiable. Reduced to a single date there is nothing left to negotiate.
-metrics:
-  - path: totals.activeDays
-    label: Active days
-  - path: totals.repos
-    label: Areas of work
 ---
 
 ## The situation

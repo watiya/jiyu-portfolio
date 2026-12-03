@@ -7,9 +7,6 @@ role: 문서 체계 설계 및 프로세스 설계
 summary: 이중 관리를 없애려다 실패한 뒤, 미러를 없애는 대신 미러가 자기가 미러임을 말하게 했습니다. 반복되는 실수도 주의 문장 대신 기계가 잡는 검사로 옮겼습니다.
 figure: canon-and-mirrors
 figureCaption: 미러를 없애는 대신 미러마다 정본 경로와 동기화 날짜를 고정했습니다. 배너가 없으면 미러가 곧 정본으로 읽힙니다.
-metrics:
-  - path: surfaces.documents
-    label: 문서 갈래별 편수
 ---
 
 ## 문제

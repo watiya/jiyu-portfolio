@@ -47,18 +47,6 @@ calls, and the release gate. Most of the product screens, backend aside, I built
 servers, APIs and storage are chosen by engineering. Checks hold that boundary, so implementation
 choices stop returning as open product questions and screen decisions stop landing on engineering.
 
-Repository record for the product codebases, 2026-04-15 to 2026-08-10 (3.8 months):
-
-| | |
-|---|---|
-| Areas of work | 11 |
-| Active days | 97 |
-| Commits | 2,621 |
-| Product routes | 444 |
-| Shared components | 889 |
-| Token definitions | 544 |
-| Canonical documents | 45 decisions, 17 policies, 62 features, 11 conventions, 124 delivery, 50 design, 60 meeting notes |
-
 Selected work (the rest is in the [work index](/work)):
 
 - **Entry without a wallet.** Most buyers of an on-chain asset sale had no wallet, and asking for one
@@ -70,13 +58,11 @@ Selected work (the rest is in the [work index](/work)):
   dark-theme token into checks.
 - **Built only what ships, separately.** A request came to use an internal-only screen from outside.
   Rather than open the access boundary, I built a separate artifact through a reduced router carrying
-  only the screens meant to leave, taking **the bundle from 136MB to 1.8MB.**
+  only the screens meant to leave, so **the list of imported screens became the exposure boundary.**
 - **Collapsed the release gate to one.** Several product areas shipped together through several gates,
   which made each one negotiable. I reduced it to one gate and fixed three axes on every ticket
   (feature, product area, layer) so progress aggregates itself.
 
-> Figures are extracted by script from repository history. The first two months after joining ran in
-> design tools only, and that work is not machine-countable, so it is not included here.
 
 ### OVERTAKE Labs · 2024.01 - 2026.01
 **UI/UX Designer**

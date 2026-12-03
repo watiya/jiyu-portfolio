@@ -7,11 +7,6 @@ role: 제품 관리, 딜리버리 운영 및 사내 포털 설계
 summary: 게이트를 여러 개 세우면 각각이 협상 대상이 됩니다. 하나로 줄여 협상할 것을 없애고, 그 축이 어디까지 왔는지는 사람 대신 화면이 말하게 했습니다.
 figure: delivery-operations
 figureCaption: 게이트가 여럿이면 각각이 협상 대상이 됩니다. 날짜 하나로 줄이면 협상할 것이 없어집니다.
-metrics:
-  - path: totals.activeDays
-    label: 활동일
-  - path: totals.repos
-    label: 관여 영역
 ---
 
 ## 상황

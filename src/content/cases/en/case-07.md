@@ -7,9 +7,6 @@ role: Documentation architecture and process design
 summary: After failing to eliminate duplication, I stopped removing mirrors and made each mirror declare that it is one. Repeat mistakes moved out of cautions and into checks a machine enforces.
 figure: canon-and-mirrors
 figureCaption: Rather than removing mirrors, each one carries a fixed banner with the source path and the sync date. Without that banner a mirror reads as the source itself.
-metrics:
-  - path: surfaces.documents
-    label: Documents by category
 ---
 
 ## The problem

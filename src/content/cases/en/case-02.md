@@ -9,13 +9,6 @@ image: design-system-tokens
 imageCaption: The colour token screen, where running code is the source of truth. Primitive scales sit apart from semantic tokens. Logo and brand token name are masked.
 figure: design-system-in-code
 figureCaption: Primitives hold values and screens never touch them. Exposing only semantics as utilities keeps every theme edit inside one layer.
-metrics:
-  - path: surfaces.tokenDefinitions
-    label: Token definitions
-  - path: surfaces.routes
-    label: Product screens
-  - path: surfaces.componentsByPackage
-    label: Shared components per product
 ---
 
 ## The problem

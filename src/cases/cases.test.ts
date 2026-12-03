@@ -76,8 +76,8 @@ test("도해 SVG 는 v8 토큰 변수만 쓴다", () => {
 });
 
 test("지표는 facts.json 에서 수치로 풀린다", () => {
+  // 사내 수치는 공개하지 않기로 해 지금은 지표를 단 사례가 없다(2026-12-03). 달면 수치로 풀려야 한다
   const withMetrics = ko.filter((d) => d.metrics.length > 0);
-  assert.ok(withMetrics.length >= 3);
   for (const d of withMetrics) for (const m of d.metrics) assert.ok((m.kind === "number" ? m.value : m.total) > 0, `${d.slug} ${m.label}`);
 });
 

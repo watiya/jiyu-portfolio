@@ -9,13 +9,6 @@ image: design-system-tokens
 imageCaption: 실행되는 코드가 기준인 색 토큰 화면입니다. 원시 계단과 시맨틱 토큰이 나뉘어 있습니다. 로고와 브랜드 토큰 이름은 가렸습니다.
 figure: design-system-in-code
 figureCaption: 원시는 값만 갖고 화면이 직접 쓰지 않습니다. 시맨틱만 유틸리티로 노출하면 테마를 바꾸는 편집이 언제나 한 계층에서만 일어납니다.
-metrics:
-  - path: surfaces.tokenDefinitions
-    label: 토큰 정의
-  - path: surfaces.routes
-    label: 제품 화면
-  - path: surfaces.componentsByPackage
-    label: 제품별 공용 컴포넌트
 ---
 
 ## 문제

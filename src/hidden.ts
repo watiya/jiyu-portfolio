@@ -5,7 +5,7 @@ export const isHiddenApp = (slug: string) => HIDDEN_APPS.has(slug);
 
 // 예전 작업물(/work)·사례(/cases)·이력서(/resume)와 경력·소개 문단을 잠시 내린다(2026-10-14).
 // 되살리려면 false 로 바꾸면 메뉴·홈 섹션·팔레트·프리렌더·사이트맵이 함께 돌아온다
-export const HIDE_PRIVATE = true;
+export const HIDE_PRIVATE = false;
 const PRIVATE_ROUTES = new Set(["cases", "case", "work", "workDetail", "canvas", "resume"]);
 export const isPrivateRoute = (name: string) => HIDE_PRIVATE && PRIVATE_ROUTES.has(name);
 export const isPrivatePath = (path: string) => HIDE_PRIVATE && /^\/(cases|case-studies|writing|work|resume)(\/|$)/.test(path);

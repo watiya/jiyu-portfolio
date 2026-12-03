@@ -48,9 +48,9 @@ imports just the screen that goes out, and the build runs through that router.
   what is imported the definition of what is exposed**. The boundary is an
   artefact rather than a rule, so there is never an occasion to check whether it
   is being kept
-- The first artefact came out at 136MB, because the build tool copies the static
+- The first artefact came out far larger than expected, because the build tool copies the static
   asset folder wholesale and the internal assets came with it. Splitting off a
-  dedicated folder and keeping only the files actually used brought it to 1.8MB
+  dedicated folder and keeping only the files actually used brought it down sharply
 - The in-house development tooling came out too. The screen switcher and the links
   into internal documents must not be visible from outside
 - Verification was not done by eye. I served the built artefact and opened the

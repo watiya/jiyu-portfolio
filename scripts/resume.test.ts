@@ -15,7 +15,7 @@ for (const lang of ["ko", "en"]) {
     const raw = read(lang);
     const html = renderResume(raw, `content/resume/${lang}.md`);
     assert.ok(html.startsWith("<h1>Jiyu</h1>"));
-    assert.ok(html.includes("<table>") && html.includes("<blockquote>") && html.includes("<h3>") && html.includes("<hr>"));
+    assert.ok(html.includes("<h3>") && html.includes("<hr>"));
     assert.ok(!html.includes("<!--") && !html.includes("휴대폰"));
     for (const name of realNames) for (const part of name.split(/[()]/).map((x) => x.trim()).filter(Boolean)) assert.ok(!raw.includes(part));
     assert.ok(!raw.includes(String.fromCharCode(0x2014)));
