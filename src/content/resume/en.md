@@ -1,6 +1,6 @@
 # Jiyu
 
-**Design Engineer**
+**Product Designer**
 
 I turn messy product rules into systems that ship.
 
@@ -15,7 +15,7 @@ I turn messy product rules into systems that ship.
 - 14 years in UI/UX (full time since 2012), preceded by UI design work from 2003 to 2011
 - A consecutive run of blockchain and gaming product screens: BORA, Play2bit, NAODA, OVERTAKE, Starzip
 - I design the system and the information architecture, and **I decide the policy those screens follow.**
-  Today I own design and product management from one seat
+  Today I am the PO at Starzip, running product management and also owning the design system and screens
 - The work does not stop at design: **I build the screens and the source of truth myself.**
   React, Next.js, with Claude Code in the daily loop
 - The failure I guard against hardest is having two sources of truth. The standard lives in one place,
@@ -35,10 +35,10 @@ self-aggregating progress), held from one seat.
 ## Experience
 
 ### Starzip · 2026.02 - Present
-**Head of UX/UI, PM/PO and Design**
+**PO** · product management (PM) and UI/UX
 
 An opBNB-based DEX and token launchpad for local merchants. Working alongside a three-person
-engineering team, **I own design and product management end to end, as the only person in that role.**
+engineering team, **as PO I run product management and also own the design.**
 Four products are under management: the design system, screen-spec operations, product policy
 calls, and the release gate. Most of the product screens, backend aside, I built myself.
 
