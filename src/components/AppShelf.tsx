@@ -42,8 +42,11 @@ export function AppShelf({ apps, go, level, lead = true }: { apps: LocalApp[]; g
             <ul className="shelf__grid" role="list">
               {list.map((app, i) => {
                 const slug = slugOf(app.name);
-                const href = `/apps/${slug}`;
                 const detail = details.find((d) => d.slug === slug);
+                // 상세 페이지가 없는 앱은 카드가 바로 그 사이트로 간다
+                const external = !detail && app.href ? app.href : undefined;
+                const href = external ?? `/apps/${slug}`;
+                const linkProps = external ? { target: "_blank", rel: "noreferrer" } : { onClick };
                 const preset = PRESETS.find((p) => p.slug === slug);
                 const status = (detail && metaValue(detail, "Status")) ?? app.badge;
                 const platform = (detail && metaValue(detail, "Platform")) ?? app.note;
@@ -55,7 +58,7 @@ export function AppShelf({ apps, go, level, lead = true }: { apps: LocalApp[]; g
                 const phones = wide && sides.length === 2 ? [sides[0], app.image, sides[1]] : [app.image];
                 return (
                   <li key={slug} className="sh" data-wide={wide || undefined} style={{ "--app-bg": preset?.swatches[0].hex } as CSSProperties} data-token="card.bg card.line card.radius">
-                    <a className="sh__cover" href={href} onClick={onClick} tabIndex={-1} aria-hidden="true">
+                    <a className="sh__cover" href={href} {...linkProps} tabIndex={-1} aria-hidden="true">
                       <span className="sh__phones" data-count={phones.length}>
                         {phones.map((src) => (
                           <PhoneFrame key={src} src={src} alt="" width={wide ? 150 : 140} />
@@ -67,9 +70,9 @@ export function AppShelf({ apps, go, level, lead = true }: { apps: LocalApp[]; g
                         {app.kind} · {platform}
                       </span>
                       <N className="sh__name">
-                        <a href={href} onClick={onClick}>
+                        <a href={href} {...linkProps}>
                           {app.name}
-                          {app.koName && <span className="card__koname"> {app.koName}</span>} <span aria-hidden="true">→</span>
+                          {app.koName && app.koName !== app.name && <span className="card__koname"> {app.koName}</span>} <span aria-hidden="true">{external ? "↗" : "→"}</span>
                         </a>
                       </N>
                       <p className="sh__line">{app.line}</p>

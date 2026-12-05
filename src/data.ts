@@ -70,6 +70,7 @@ const ALL_APPS: App[] = [
   { name: "Menchi Voca", badge: "120 words", kind: "Language", note: "iPhone + web", line: "120 Japanese words for a Fukuoka trip, by scene. Missed words come back after 1, 3 and 7 days.", image: "/side/menchi-voca.png", href: "https://menchivoca.brainchild.studio", series: "menchi" },
   { name: "Seoul Subway", badge: "24 lines", kind: "Transit", note: "iPhone + web", line: "The Seoul area subway in one app: map, live arrivals, routes, and a stamp for every station you get off at.", image: "/side/seoul-subway.png", href: "https://subway.brainchild.studio" },
   { name: "Fillo", badge: "4 kinds of jars", kind: "Money", note: "iPhone + web", line: "Debts, installments and subscriptions, savings, and a trip budget, each kept as a jar that fills with every entry.", image: "/side/fillo.png", href: "https://fillo.brainchild.studio" },
+  { name: "type-to-make", badge: "6 chapters", kind: "Learning", note: "Web", line: "A first guide to AI in the terminal with Claude Code, Codex and Gemini CLI, learned by typing on a desktop.", image: "/side/type-to-make.png", href: "https://type-to-make.brainchild.studio" },
   { name: "Puzzle Lounge", badge: "5 puzzles", kind: "Puzzles", note: "iPhone", line: "Five offline puzzles with endless levels, six difficulties, and a collectible every five levels.", image: "/side/puzzle-lounge.png", series: "boomchi" },
 ];
 export const APPS: App[] = ALL_APPS.filter((a) => !isHiddenApp(a.name.toLowerCase().replace(/\s+/g, "-")));

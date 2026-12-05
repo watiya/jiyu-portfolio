@@ -45,6 +45,7 @@ export const APPS_KO: Record<string, { koName: string; badge: string; kind: stri
   "Menchi Voca": { koName: "멘치보카", badge: "단어 120", kind: "언어", note: "iPhone + 웹", line: "후쿠오카 여행 일본어 단어 120개를 장면별로. 틀린 단어는 1일, 3일, 7일 뒤에 다시" },
   "Seoul Subway": { koName: "지하철대통합", badge: "노선 24개", kind: "교통", note: "iPhone + 웹", line: "수도권 지하철 노선도, 실시간 도착, 길찾기를 한 앱에. 내려 본 역마다 도장" },
   Fillo: { koName: "필로", badge: "통 4종", kind: "돈 관리", note: "iPhone + 웹", line: "빚, 할부와 구독, 저축, 여행 예산을 통 하나씩으로. 기록할 때마다 통이 참" },
+  "type-to-make": { koName: "type-to-make", badge: "6장", kind: "입문 가이드", note: "웹", line: "Claude Code, Codex, Gemini CLI 를 처음 쓰는 사람을 위한 터미널 입문서. 바탕화면에서 직접 쳐 보며 배움" },
   "Puzzle Lounge": { koName: "퍼즐 라운지", badge: "퍼즐 5종", kind: "퍼즐", note: "iPhone", line: "오프라인 퍼즐 다섯 종. 끝없는 레벨과 난이도 6단계, 5레벨마다 수집품" },
 };
 
