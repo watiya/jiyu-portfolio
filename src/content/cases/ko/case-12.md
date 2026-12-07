@@ -72,4 +72,4 @@ Figma 에서 버튼 모서리와 브랜드 색을 바꿔 읽어 오니, 다이�
 화면이 좋아졌다는 뜻은 아닙니다. 예외 202건은 이유를 주석으로 적어 따로 세웠습니다.
 
 공개 사이트에서 전후 비교, 실제 앱 적용 숫자, 위젯 39개를 직접 볼 수 있습니다.
-[AI 디자인 하네스](https://harness.brainchild.studio)
+[AI 디자인 하네스](https://harness-v1.brainchild.studio)

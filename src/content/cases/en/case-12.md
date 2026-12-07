@@ -76,4 +76,4 @@ and the hook stops new ones. It does not mean the screens got better. The 202 ex
 apart, each with its reason in a comment.
 
 The before and after, the numbers from the real apps and all 39 widgets are on the public site.
-[AI Design Harness](https://harness.brainchild.studio)
+[AI Design Harness](https://harness-v1.brainchild.studio)
